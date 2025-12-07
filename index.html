@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Selection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            background: url('https://thumbs.dreamstime.com/b/ai-generated-ultra-realistic-image-chest-xray-films-aligned-diagonally-wall-medical-diagnostic-center-cool-tone-394332581.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+            backdrop-filter: blur(5px);
+        }
+
+        .info, .login-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            border-radius:3%;
+            margin:5px;
+        }
+
+        .info {
+            color: #fff;
+            text-align: left;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .info h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .info p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 900px) {
+            .wrapper {
+                flex-direction: column;
+            }
+            .info, .login-container {
+                width: 100%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="info">
+            <h1>ChestRay Pneumonia Detection</h1>
+            <p>
+                Welcome to our Pneumonia Detection App. This tool uses advanced AI models to analyze chest X-ray images
+                and automatically detect signs of pneumonia. It is designed to assist healthcare workers, doctors,
+                and patients by providing quick, reliable diagnostics and helping in early intervention.
+            </p>
+            <p>
+                Simply log in according to your role to upload X-ray images, view results, and manage patient data.
+            </p>
+        </div>
+
+        <div class="login-container">
+            <h2>Login as</h2>
+            <form id="roleForm">
+                <select id="roleSelect">
+                    <option value="doctor">Doctor</option>
+                    <option value="health_worker">Health Worker</option>
+                    <option value="patient">Patient</option>
+                </select>
+                <button type="button" class="btn" id="proceedButton">Proceed</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("proceedButton").addEventListener("click", function() {
+            let role = document.getElementById("roleSelect").value;
+            window.location.href = "/login?role=" + role;
+        });
+    </script>
+
+</body>
+</html>

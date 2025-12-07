@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Patient</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_patient.css') }}">
+    <style>
+        /* General Body and Background Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f4f8; /* Light, calming blue-gray background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background-image: url('https://thumbs.dreamstime.com/b/ai-generated-ultra-realistic-image-chest-xray-films-aligned-diagonally-wall-medical-diagnostic-center-cool-tone-394332581.jpg');
+    background-size: cover;        /* Ensures the image covers the entire viewport */
+    background-repeat: no-repeat;  /* Prevents image tiling */
+    background-position: center center; /* Centers the image */
+    background-attachment: fixed;  /* Keeps the background static as content scrolls */
+}
+
+/* Form Container Styling */
+.form-box {
+    background-color: #ffffff; /* Crisp white form background */
+    padding: 40px;
+    border-radius: 12px; /* Nicely rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Soft, noticeable shadow */
+    width: 100%;
+    max-width: 500px; /* Max width for better readability on large screens */
+    border-top: 5px solid #007bff; /* A subtle, professional color accent on top */
+}
+
+/* Heading Styling */
+.form-heading {
+    text-align: center;
+    color: #333; /* Dark text for contrast */
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* Form Element Styling */
+.patient-form label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.patient-form input[type="text"],
+.patient-form input[type="number"],
+.patient-form input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* Important for padding/border not increasing total width */
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #f9f9f9;
+}
+
+/* Focus State for Inputs */
+.patient-form input:focus {
+    border-color: #007bff; /* Blue border on focus */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+    outline: none; /* Remove default focus outline */
+    background-color: #ffffff;
+}
+
+/* File Input Specific Styling (to make it look better) */
+.patient-form input[type="file"] {
+    padding: 10px 12px; /* Slightly different padding */
+    cursor: pointer;
+    background-color: #e9ecef; /* Slightly darker background for file input */
+}
+
+/* Submit Button Styling */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background-color: #28a745; /* Vibrant green for a positive action */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    letter-spacing: 0.5px;
+}
+
+/* Submit Button Hover/Active States */
+.submit-btn:hover {
+    background-color: #218838; /* Darker green on hover */
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.submit-btn:active {
+    background-color: #1e7e34;
+    transform: translateY(1px); /* Little press effect */
+}
+    </style>
+</head>
+<body>
+
+    <div class="form-box">
+        <h1 class="form-heading">Add New Patient</h1>
+
+        <form action="{{ url_for('new_patient') }}" method="POST" enctype="multipart/form-data" class="patient-form">
+
+            <label for="fullname">Full Name:</label>
+<input
+    type="text"
+    id="fullname"
+    name="fullname"
+    required
+    pattern="^[A-Za-z\s]{3,100}$"
+    title="Full Name must be 3-100 characters long and can only contain alphabetic letters and spaces."
+>
+
+            <label for="age">Age:</label>
+            <input
+                type="number"
+                id="age"
+                name="age"
+                required
+                min="1"
+                max="120"
+                pattern="^(?:[1-9]|[1-9][0-9]|1[0-1][0-9]|120)$"
+                title="Age must be a whole number between 1 and 120."
+            >
+
+            <label for="symptoms">Symptoms:</label>
+            <input
+                type="text"
+                id="symptoms"
+                name="symptoms"
+                required
+                pattern="^[\w\s.,'-]{10,250}$"
+                title="Symptoms description must be 10-250 characters long and can contain letters, numbers, spaces, and common punctuation."
+            >
+
+            <label for="contact">Contact Information (Phone or Email):</label>
+            <input
+                type="text"
+                id="contact"
+                name="contact"
+                required
+                pattern="^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}|[0-9]{10,15})$"
+                title="Enter a valid 10-15 digit phone number OR a valid email address."
+            >
+
+            <label for="xray">Upload X-ray (Image File):</label>
+            <input
+                type="file"
+                id="xray"
+                name="xray"
+                accept="image/*"
+                required
+            >
+            <button type="submit" class="submit-btn">➕ Submit X-ray</button>
+        </form>
+    </div>
+
+</body>
+</html>

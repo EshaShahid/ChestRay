@@ -1,0 +1,125 @@
+<!-- templates/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Linking CSS files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+    <style>body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ABE2, #5563DE);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('https://img.lb.wbmdstatic.com/vim/live/webmd/consumer_assets/site_images/article_thumbnails/reference_guide/what_is_bacterial_pneumonia_ref_guide/1800x1200_what_is_bacterial_pneumonia_ref_guide.jpg?resize=750px:*&output-quality=75');
+    background-size: cover;        /* Ensures the image covers the entire viewport */
+    background-repeat: no-repeat;  /* Prevents image tiling */
+    background-position: center center; /* Centers the image */
+    background-attachment: fixed;  /* Keeps the background static as content scrolls */
+}
+
+.container {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 400px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 0px;
+    margin: 8px 0 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #5563DE;
+    box-shadow: 0 0 5px rgba(85, 99, 222, 0.5);
+    outline: none;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.red-btn {
+    background: #E74C3C;
+    color: white;
+}
+
+.red-btn:hover {
+    background: #C0392B;
+}
+
+.forgot-password {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #5563DE;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+</style>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>Login to Your Account</h2>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <!-- Dynamically setting role from URL parameters -->
+            <input type="hidden" name="role" value="{{ request.args.get('role', 'doctor') }}">
+
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" required>
+
+            <button type="submit" class="btn red-btn">Login as {{ request.args.get('role', 'doctor') }}</button>
+
+            <!-- Forgot Password Link -->
+            <a href="javascript:void(0);" class="forgot-password" onclick="forgotPassword()">Forgot Password?</a>
+        </form>
+    </div>
+
+    <script>
+        // ✅ Function for forgot password
+        function forgotPassword() {
+            alert("Visit clinic for password recovery.");
+        }
+    </script>
+
+</body>
+</html>
